@@ -205,39 +205,30 @@ fun SceneCleanupScreen(
                         vm.hasSelection -> stringResource(R.string.cleanup_hint_ready)
                         else -> stringResource(R.string.cleanup_hint_empty)
                     }
-                    AnimatedVisibility(
-                        visible = hint != null,
-                        enter = fadeIn(tween(220)),
-                        exit = fadeOut(tween(180)),
-                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp),
-                    ) {
-                        if (hint != null) {
-                            Text(
-                                hint,
-                                color = EditorColors.TextPrimary,
-                                fontSize = 12.sp,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier
-                                    .padding(horizontal = 12.dp)
-                                    .clip(RoundedCornerShape(8.dp))
-                                    .background(EditorColors.Surface.copy(alpha = 0.88f))
-                                    .padding(horizontal = 10.dp, vertical = 4.dp),
-                            )
-                        }
+                    if (hint != null) {
+                        Text(
+                            hint,
+                            color = EditorColors.TextPrimary,
+                            fontSize = 12.sp,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .padding(bottom = 8.dp, start = 12.dp, end = 12.dp)
+                                .clip(RoundedCornerShape(8.dp))
+                                .background(EditorColors.Surface.copy(alpha = 0.88f))
+                                .padding(horizontal = 10.dp, vertical = 4.dp),
+                        )
                     }
                     // "Before" badge — shown while holding Compare
-                    AnimatedVisibility(
-                        visible = showBefore,
-                        enter = fadeIn(tween(150)),
-                        exit = fadeOut(tween(150)),
-                        modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp),
-                    ) {
+                    if (showBefore) {
                         Text(
                             stringResource(R.string.cleanup_comparing),
                             color = Color.White,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
                             modifier = Modifier
+                                .align(Alignment.TopCenter)
+                                .padding(top = 8.dp)
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(Color.Black.copy(alpha = 0.6f))
                                 .padding(horizontal = 10.dp, vertical = 3.dp),
