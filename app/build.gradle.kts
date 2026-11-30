@@ -6,14 +6,14 @@ plugins {
 
 android {
     namespace = "com.example.arabicphotoeditor"
-    compileSdk = 35
+    compileSdk = 34
 
     defaultConfig {
         applicationId = "com.example.arabicphotoeditor"
         minSdk = 24
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 34
+        versionCode = 2
+        versionName = "0.2"
 
         // ONNX Runtime ships native libs per ABI; keep only the ones real devices/emulators need.
         ndk {
@@ -21,34 +21,13 @@ android {
         }
     }
 
-    signingConfigs {
-        // يُفعَّل فقط عند توفر ملف Keystore ومتغيرات البيئة (GitHub Actions Secrets)
-        create("release") {
-            val ksFile = rootProject.file("app/arabic_photo_editor.jks")
-            val ksPassword = System.getenv("KEYSTORE_PASSWORD")
-            val kPassword  = System.getenv("KEY_PASSWORD")
-            if (ksFile.exists() && ksPassword != null && kPassword != null) {
-                storeFile     = ksFile
-                storePassword = ksPassword
-                keyAlias      = "arabic_editor"
-                keyPassword   = kPassword
-            }
-        }
-    }
-
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
-            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-        }
-        debug {
-            applicationIdSuffix = ".debug"
-            versionNameSuffix   = "-debug"
         }
     }
     compileOptions {
@@ -78,7 +57,4 @@ dependencies {
 
     // On-device inference engine for the background-removal model (Apache-2.0 / MIT).
     implementation("com.microsoft.onnxruntime:onnxruntime-android:1.19.2")
-
-    // JVM unit tests (no Android framework needed).
-    testImplementation("junit:junit:4.13.2")
 }

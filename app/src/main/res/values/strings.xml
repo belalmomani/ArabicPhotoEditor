@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">محرر الصور العربي</string>
-    <string name="app_description">محرر صور احترافي يعمل دون إنترنت — إزالة الخلفية، تنقية الوجه، وأدوات متقدمة للتعديل</string>
+    <string name="app_name">محرر الصور</string>
 
     <string name="back">رجوع</string>
     <string name="undo">تراجع</string>
@@ -38,25 +37,9 @@
     <string name="bg_failed_generic">تعذّرت إزالة الخلفية. أعد المحاولة أو جرّب صورة أخرى.</string>
     <string name="bg_failed_memory">الذاكرة غير كافية لمعالجة هذه الصورة. جرّب صورة أصغر.</string>
 
-    <string name="remove_blemishes_description">تزيل العيوب الصغيرة (حبوب، غبار، بقع) بملئها من محيطها. لا تصلح لإزالة أجسام كبيرة.</string>
+    <string name="remove_blemishes_description">امسح فوق العيب لإزالته من الصورة.</string>
     <string name="brush_size">حجم الفرشاة</string>
-    <string name="blemish_hint">اضغط أو اسحب فوق العيب على الصورة. يمكنك التراجع بعد كل خطوة.</string>
-    <string name="blemish_pick_first">اختر صورة أولًا لاستخدام هذه الأداة.</string>
-    <string name="blemish_show_result">أنت تعرض الصورة الأصلية. اضغط «قبل / بعد» للرجوع إلى النتيجة ثم عدّل.</string>
-    <string name="blemish_failed">تعذّرت إزالة العيب. حاول مرة أخرى.</string>
+    <string name="brush_controls_placeholder">مساحة محجوزة لعناصر تحكم إضافية</string>
 
     <string name="compare">قبل / بعد</string>
-
-    <!-- Scene Cleanup -->
-    <string name="tool_scene_cleanup">تنظيف المشهد</string>
-    <string name="cleanup_comparing">قبل التعديل</string>
-    <string name="cleanup_detecting">جارٍ تحليل الصورة…</string>
-    <string name="cleanup_detect_none">لم يُعثر على عناصر واضحة. استخدم الفرشاة اليدوية للتحديد.</string>
-    <string name="cleanup_detect_tap">اضغط على عنصر لتحديده، أو استخدم الفرشاة.</string>
-    <string name="cleanup_hint_ready">المنطقة محددة. اضغط «إزالة» للمعالجة.</string>
-    <string name="cleanup_hint_empty">اضغط على العنصر المراد إزالته.</string>
-    <string name="cleanup_exit_title">تجاهل التعديلات؟</string>
-    <string name="cleanup_exit_body">أجريت تعديلات على الصورة ولم تُطبَّق بعد. إن خرجت الآن ستُفقد هذه التعديلات.</string>
-    <string name="cleanup_exit_discard">خروج بدون حفظ</string>
-    <string name="cleanup_exit_cancel">تراجع</string>
 </resources>
