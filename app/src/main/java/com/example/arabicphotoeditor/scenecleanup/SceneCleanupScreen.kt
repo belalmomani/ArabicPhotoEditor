@@ -250,6 +250,11 @@ fun SceneCleanupScreen(
                     )
                 }
             }
+            // Multi-region bar: shown only when ≥2 disconnected regions are selected
+            val regionCount = vm.regionCount
+            if (regionCount >= 2 && !vm.processing) {
+                MultiRegionBar(regionCount = regionCount, onRemoveRegion = vm::removeRegion)
+            }
             CleanupControls(vm, onCompare = { showBefore = it })
         }
     }
@@ -709,6 +714,76 @@ private fun CompareButton(enabled: Boolean, modifier: Modifier, onCompare: (Bool
     ) {
         Icon(painterResource(R.drawable.ic_compare), null, tint = tint, modifier = Modifier.size(24.dp))
         Text(stringResource(R.string.tool_compare), color = tint, fontSize = 11.sp, maxLines = 1)
+    }
+}
+
+// ---------------------------------------------------------------- multi-region bar
+
+/**
+ * Shows one chip per selected region. Each chip has a coloured dot and an ✕ button that removes
+ * that specific region from the mask without touching the others.
+ * Only rendered when regionCount >= 2 and not processing.
+ */
+@Composable
+private fun MultiRegionBar(
+    regionCount: Int,
+    onRemoveRegion: (Int) -> Unit,
+) {
+    // Distinct colours for up to 8 regions; beyond that they repeat.
+    val regionColors = listOf(
+        Color(0xFFFF3B30), Color(0xFFFF9500), Color(0xFF34C759),
+        Color(0xFF007AFF), Color(0xFFAF52DE), Color(0xFFFF2D55),
+        Color(0xFF5AC8FA), Color(0xFFFFCC00),
+    )
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(EditorColors.SurfaceRaised)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            "المناطق:",
+            color = EditorColors.TextSecondary,
+            fontSize = 12.sp,
+            modifier = Modifier.padding(end = 2.dp),
+        )
+        for (i in 0 until regionCount) {
+            val color = regionColors[i % regionColors.size]
+            Row(
+                Modifier
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(color.copy(alpha = 0.18f))
+                    .padding(start = 8.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                // Coloured dot
+                Box(
+                    Modifier
+                        .size(8.dp)
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(color),
+                )
+                Text(
+                    "${i + 1}",
+                    color = color,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                // ✕ remove this region
+                Box(
+                    Modifier
+                        .size(20.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable(role = Role.Button) { onRemoveRegion(i) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("✕", color = color, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
     }
 }
 

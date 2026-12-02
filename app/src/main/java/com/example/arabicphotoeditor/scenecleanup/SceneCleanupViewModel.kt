@@ -200,6 +200,36 @@ class SceneCleanupViewModel(app: Application) : AndroidViewModel(app) {
         push(current.photo, SelectionMask(current.mask.width, current.mask.height))
     }
 
+    /**
+     * Removes one specific region (0-based index from [labeledRegions]) from the selection mask,
+     * keeping all other regions. Called when the user taps the ✕ chip next to a region in the UI.
+     */
+    fun removeRegion(regionIndex: Int) {
+        val current = timeline.getOrNull(cursor) ?: return
+        if (processing) return
+        val selW = current.mask.width
+        val selH = current.mask.height
+        val bool = BooleanArray(selW * selH) { current.mask.data[it] != 0.toByte() }
+        val regions = RegionLabeler.label(bool, selW, selH)
+        val target = regions.getOrNull(regionIndex) ?: return
+        val next = current.mask.copy()
+        for (i in target.indices) next.data[i] = 0
+        push(current.photo, next)
+    }
+
+    /**
+     * Returns the labeled regions in the current mask, sorted largest-first (same order as [remove]).
+     * The UI uses this to show one chip per region.
+     */
+    fun labeledRegions(): List<BooleanArray> {
+        val current = timeline.getOrNull(cursor) ?: return emptyList()
+        if (current.mask.isEmpty()) return emptyList()
+        val selW = current.mask.width
+        val selH = current.mask.height
+        val bool = BooleanArray(selW * selH) { current.mask.data[it] != 0.toByte() }
+        return RegionLabeler.label(bool, selW, selH)
+    }
+
     fun undo() {
         if (!canUndo) return
         cursor--
